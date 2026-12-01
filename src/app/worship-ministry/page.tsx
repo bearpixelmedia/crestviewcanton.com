@@ -11,37 +11,29 @@ import type { Metadata } from "next";
 export const metadata: Metadata = pageMeta({
   title: "Worship Ministry",
   description:
-    "Crestview Worship leads music, prayer, and production at Crestview Baptist Church in Canton, NC. Join the team or contact Anita Diaz.",
+    "Crestview Worship serves through music and production at Crestview Baptist Church in Canton, NC. Join the team or contact Anita Diaz.",
   path: "/worship-ministry",
 });
 
-const waysToServe = [
-  "Vocalists and worship team singers",
-  "Instrumentalists (band and keys)",
-  "Audio, lighting, and livestream production",
-  "Slide and lyric presentation",
-] as const;
+const waysToServe = ["Vocalists/Instrumentalists", "Production"] as const;
 
 export default function WorshipMinistryPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Crestview Worship"
-        title="Lead people into authentic worship."
-        lead="Crestview Worship exists to lead worshippers into authentic worship through music, prayer, and technology, pointing hearts to Jesus every Sunday."
+        title="Crestview Worship"
+        lead="The mission of Crestview Worship is to cultivate an experience through music and technology that inspires an authentic encounter with Christ."
       />
 
       <section className="bg-paper">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:items-center">
           <div>
             <h2 className="font-display text-3xl text-pine">
-              Music, prayer, and production
+              Music and Production
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-ink/75 sm:text-base">
-              From Sunday Morning Worship to special gatherings, our team
-              prepares songs, prayer, and technical support so the church can
-              respond to God together. Whether you sing, play, or serve behind
-              the board, there is a place to use your gifts.
+              We are always looking for people who are passionate about using
+              their gifts to glorify God through music and production each Sunday!
             </p>
             <ul className="mt-6 space-y-3 text-sm leading-relaxed text-ink/80">
               {waysToServe.map((item) => (
