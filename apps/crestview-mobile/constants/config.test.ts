@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 
 const ENV_KEY = 'EXPO_PUBLIC_CHURCH_CENTER_URL';
+const CANTON_ORG = 'https://crestviewbaptistchurch.churchcenter.com';
+const previousOrg = process.env[ENV_KEY];
 
 type AppConfig = typeof import('./config').config;
 
@@ -27,60 +29,43 @@ function loadConfig(value?: string): AppConfig {
 }
 
 afterEach(() => {
-  delete process.env[ENV_KEY];
+  if (previousOrg === undefined) {
+    delete process.env[ENV_KEY];
+  } else {
+    process.env[ENV_KEY] = previousOrg;
+  }
 });
 
 describe('Church Center configuration', () => {
-  it('reports an unconfigured org when the env var is missing', () => {
+  it('defaults to the claimed Canton org when the env var is missing', () => {
     const config = loadConfig();
 
-    expect(config.churchCenterConfigured).toBe(false);
-    expect(config.churchCenterRoot).toBe('');
-    expect(config.churchCenter.home).toBe('');
-    expect(config.churchCenter.directory).toBe('');
+    expect(config.churchCenterUrl).toBe(CANTON_ORG);
+    expect(config.pages.calendar).toBe(`${CANTON_ORG}/calendar`);
   });
 
-  it('does not fall back to the Griffin, GA slug', () => {
-    const config = loadConfig();
-
-    expect(JSON.stringify(config.churchCenter)).not.toContain('churchcenter.com');
-    expect(config.churchCenterRoot).not.toContain('crestviewbaptist');
-  });
-
-  it('treats a whitespace-only value as unset', () => {
+  it('defaults to Canton when the env var contains only whitespace', () => {
     const config = loadConfig('   ');
 
-    expect(config.churchCenterConfigured).toBe(false);
-    expect(config.churchCenterRoot).toBe('');
-    expect(config.churchCenter.groups).toBe('');
+    expect(config.pages.groups).toBe(`${CANTON_ORG}/groups`);
   });
 
-  it('builds every path from the configured org root', () => {
-    const config = loadConfig('https://crestview-canton.churchcenter.com');
+  it('builds tab URLs from the configured org root', () => {
+    const org = 'https://crestview-canton.churchcenter.com';
+    const config = loadConfig(org);
 
-    expect(config.churchCenterConfigured).toBe(true);
-    expect(config.churchCenterRoot).toBe(
-      'https://crestview-canton.churchcenter.com',
-    );
-    expect(config.churchCenter).toEqual({
-      home: 'https://crestview-canton.churchcenter.com/home',
-      calendar: 'https://crestview-canton.churchcenter.com/calendar',
-      groups: 'https://crestview-canton.churchcenter.com/groups',
-      registrations:
-        'https://crestview-canton.churchcenter.com/registrations/events',
-      directory: 'https://crestview-canton.churchcenter.com/directory',
-      login: 'https://crestview-canton.churchcenter.com/login',
+    expect(config.churchCenterUrl).toBe(org);
+    expect(config.pages).toEqual({
+      calendar: `${org}/calendar`,
+      groups: `${org}/groups`,
+      classes: `${org}/registrations`,
     });
   });
 
   it('strips trailing slashes so paths do not double up', () => {
-    const config = loadConfig('https://crestview-canton.churchcenter.com/');
+    const config = loadConfig(`  ${CANTON_ORG}/  `);
 
-    expect(config.churchCenterRoot).toBe(
-      'https://crestview-canton.churchcenter.com',
-    );
-    expect(config.churchCenter.login).toBe(
-      'https://crestview-canton.churchcenter.com/login',
-    );
+    expect(config.churchCenterUrl).toBe(CANTON_ORG);
+    expect(config.pages.classes).toBe(`${CANTON_ORG}/registrations`);
   });
 });

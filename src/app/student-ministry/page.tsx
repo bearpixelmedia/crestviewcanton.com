@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ChurchCenterNote } from "@/components/ChurchCenterNote";
 import { PageHero } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
 import { photos } from "@/lib/photos";
@@ -56,6 +57,37 @@ export default function StudentMinistryPage() {
             foundation of faith based on biblical truth, becoming disciples for
             Christ and making an impact for the kingdom of God.
           </p>
+          <p className="mt-4 max-w-2xl text-sm text-ink/75">
+            Camp, retreat, and event dates are posted on the{" "}
+            <a
+              href={site.churchCenter.calendar}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-canopy underline-offset-2 hover:underline"
+            >
+              Church Center calendar
+            </a>
+            ; when camp or retreat sign-ups open, they appear in{" "}
+            <a
+              href={site.churchCenter.registrations}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-canopy underline-offset-2 hover:underline"
+            >
+              Church Center registrations
+            </a>
+            . The youth group and its serving teams are listed in{" "}
+            <a
+              href={site.churchCenter.groups}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-canopy underline-offset-2 hover:underline"
+            >
+              Church Center groups
+            </a>
+            .
+          </p>
+          <ChurchCenterNote className="mt-3" />
 
           <div className="mt-12 grid gap-4 sm:grid-cols-2">
             {studentGallery.map((photo) => (

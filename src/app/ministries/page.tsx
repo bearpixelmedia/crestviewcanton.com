@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChurchCenterNote } from "@/components/ChurchCenterNote";
 import { GiveOnlineCta } from "@/components/GiveOnlineCta";
 import { PageHero } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
@@ -47,12 +48,22 @@ export default function MinistriesPage() {
             the welcome center and greeters can help you find a class. Life
             Groups Director, Josh Jamison.
           </p>
-          <Link
-            href="/adult-ministry"
-            className="mt-8 inline-flex text-sm font-semibold text-canopy underline-offset-4 hover:underline"
-          >
-            See Adult Ministry &amp; Small Groups
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={site.churchCenter.groups}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-sm bg-pine px-5 py-3 text-sm font-semibold text-fog transition-colors hover:bg-canopy"
+            >
+              Find a group on Church Center
+            </a>
+            <Link
+              href="/adult-ministry"
+              className="inline-flex text-sm font-semibold text-canopy underline-offset-4 hover:underline"
+            >
+              See Adult Ministry &amp; Small Groups
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -117,15 +128,27 @@ export default function MinistriesPage() {
                 >
                   Visit Worship Ministry
                 </Link>{" "}
-                or contact Anita about auditions:{" "}
+                and look for auditions and serving roles in{" "}
                 <a
-                  href="mailto:crestviewworship2@gmail.com"
-                  className="font-semibold text-canopy"
+                  href={site.churchCenter.groups}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-canopy underline-offset-2 hover:underline"
                 >
-                  crestviewworship2@gmail.com
+                  Church Center groups
                 </a>
                 .
               </p>
+              <p className="mt-3 text-sm text-ink/55">
+                Questions for Anita Diaz?{" "}
+                <a
+                  href="mailto:crestviewworship2@gmail.com"
+                  className="hover:text-pine"
+                >
+                  crestviewworship2@gmail.com
+                </a>
+              </p>
+              <ChurchCenterNote className="mt-3" />
               <p className="mt-4 text-sm leading-relaxed text-ink/75">
                 Family Ministry includes God’s Kidz, Children’s Choir, and
                 seasonal activities.

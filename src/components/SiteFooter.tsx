@@ -71,6 +71,17 @@ export function SiteFooter() {
               </a>
             </li>
           </ul>
+          <p className="mt-5 text-sm text-mist/80">
+            <a
+              href={site.churchCenter.root}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-fog underline-offset-2 hover:underline"
+            >
+              Church Center
+            </a>{" "}
+            · events, groups, and signups
+          </p>
           <a
             href={site.giveUrl}
             target="_blank"
@@ -100,15 +111,13 @@ export function SiteFooter() {
       </div>
       <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-mist/50 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>
-            © 2026 {site.name} ·{" "}
-            <Link
-              href="/privacy"
-              className="underline-offset-2 hover:text-fog hover:underline"
-            >
-              Privacy Policy
-            </Link>
-          </p>
+          <p>© 2026 {site.name}</p>
+          <Link
+            href="/privacy"
+            className="text-mist/75 underline underline-offset-2 hover:text-fog"
+          >
+            Privacy Policy
+          </Link>
           <p>
             Built by{" "}
             <a

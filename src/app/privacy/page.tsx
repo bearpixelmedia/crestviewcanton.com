@@ -1,202 +1,109 @@
+import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
-import { site } from "@/lib/site";
-import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Privacy Policy",
   description:
-    "How Crestview Baptist Church handles information in the Crestview mobile app and on crestviewcanton.com.",
+    "How Crestview Baptist Church in Canton, NC handles information on its website and in the Crestview Baptist app.",
   path: "/privacy",
 });
-
-const EFFECTIVE_DATE = "November 24, 2026";
-
-const linkClass = "text-canopy underline underline-offset-2 hover:text-pine";
 
 export default function PrivacyPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Privacy"
         title="Privacy Policy"
-        lead="How Crestview Baptist Church handles information in the Crestview mobile app and on this website. In short: we do not sell your information, the app has no accounts of its own, and member data stays in Planning Center Church Center."
+        lead="How Crestview Baptist Church in Canton, NC handles information when you use our website or the Crestview Baptist app."
       />
 
-      <section className="bg-paper">
-        <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8">
-          <p className="text-sm text-ink/60">Effective {EFFECTIVE_DATE}</p>
-
-          <p className="mt-6 text-ink/80 leading-relaxed">
-            This policy covers the Crestview mobile app for iOS and Android and
-            the website at{" "}
-            <a href={site.url} className={linkClass}>
-              crestviewcanton.com
-            </a>
-            . It does not cover Planning Center, Formspree, Vanco, YouTube,
-            Facebook, Instagram, or other services we link to. Each of those has
-            its own privacy policy.
+      <div className="mx-auto max-w-3xl space-y-10 px-5 py-12 leading-relaxed text-ink/80 sm:px-8 sm:py-16 [&_h2]:font-display [&_h2]:text-3xl [&_h2]:text-pine [&_p]:mt-4 [&_a]:font-semibold [&_a]:text-canopy [&_a]:underline [&_a]:underline-offset-2">
+        <section>
+          <h2>Website forms and messages</h2>
+          <p>
+            We use the information you provide to respond to messages and
+            prayer requests, plan visits, follow up about volunteering, and
+            send church updates when you sign up for them. Depending on the
+            form, this may include your name, email address, phone number, and
+            your message or notes.
           </p>
+          <p>
+            When website forms are enabled, your browser sends the information
+            you submit to{" "}
+            <a href="https://formspree.io/legal/privacy-policy/">Formspree</a>{" "}
+            for processing. Contact the church office directly for sensitive
+            prayer requests or to confirm that a message reached us.
+          </p>
+        </section>
 
-          <h2 className="mt-10 font-display text-2xl text-pine">
-            Who we are
-          </h2>
-          <p className="mt-3 text-ink/80 leading-relaxed">
-            {site.name}, {site.address.full}. You can reach the church office at{" "}
-            <a href={`mailto:${site.email}`} className={linkClass}>
-              {site.email}
+        <section>
+          <h2>Church Center and the Crestview app</h2>
+          <p>
+            The Crestview app loads the Canton church’s Church Center calendar,
+            groups, and registrations inside the app. The website also links to
+            those pages. Planning Center hosts Church Center and handles sign-in,
+            group requests, and registration forms. If you use those features,
+            Planning Center processes information you enter, such as your email
+            address and registration details. The church uses those details to
+            manage groups, events, and signups.
+          </p>
+          <p>
+            Planning Center may receive browser or device details and information
+            about your activity on Church Center. It may use cookies or similar
+            storage to keep you signed in. See the{" "}
+            <a href="https://www.planningcenter.com/privacy">
+              Planning Center Privacy Notice
             </a>{" "}
-            or{" "}
-            <a href={`tel:${site.phoneTel}`} className={linkClass}>
-              {site.phone}
-            </a>
-            .
+            for its handling of information.
           </p>
+        </section>
 
-          <h2 className="mt-10 font-display text-2xl text-pine">
-            What the mobile app does
-          </h2>
-          <p className="mt-3 text-ink/80 leading-relaxed">
-            The Crestview app is a branded shell that displays Planning Center
-            Church Center inside the app. The app does not create accounts, ask
-            for your name, email address, or password, or store member
-            information on our servers.
+        <section>
+          <h2>Website hosting, analytics, and embeds</h2>
+          <p>
+            Vercel hosts our site and may process request information such as
+            your IP address and browser details to deliver and operate the site.
+            When Google Analytics is enabled, it may use cookies to measure
+            visits and interactions so we can understand how visitors use the site.
           </p>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-ink/80 leading-relaxed">
-            <li>
-              The app does not include advertising, analytics, crash reporting,
-              or third party tracking.
-            </li>
-            <li>
-              The app does not request access to your location, contacts,
-              photos, camera, or microphone.
-            </li>
-            <li>
-              When you sign in to Church Center, the web view stores a session
-              cookie on your device so you stay signed in between tabs and
-              visits. The app does not read or copy that cookie. Signing out in
-              Church Center, or clearing the app&apos;s data, removes it.
-            </li>
-            <li>
-              Links to other services, such as online giving, YouTube, or the
-              church website, open in your phone&apos;s browser, outside the app.
-            </li>
-          </ul>
-
-          <h2 className="mt-10 font-display text-2xl text-pine">
-            Church Center and Planning Center
-          </h2>
-          <p className="mt-3 text-ink/80 leading-relaxed">
-            Groups, the church calendar, class signup, check-in, the member
-            directory, and contribution records are provided through Planning
-            Center Church Center. Planning Center is a separate company that
-            processes this information on the church&apos;s behalf under its own
-            privacy policy at{" "}
-            <a
-              href="https://planning.center/privacy/"
-              className={linkClass}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              planning.center/privacy
-            </a>
-            . What appears in the directory, and who can see it, is controlled by
-            the church in Planning Center. Contact the office to update or
-            remove your household information.
+          <p>
+            Pages with an OpenStreetMap campus map or an embedded YouTube
+            livestream connect to those services. Their providers may receive
+            information such as your IP address and browser details when the
+            content loads.
           </p>
+        </section>
 
-          <h2 className="mt-10 font-display text-2xl text-pine">
-            Forms on this website
-          </h2>
-          <p className="mt-3 text-ink/80 leading-relaxed">
-            When you submit a form on this website, such as contact, prayer
-            request, plan your visit, newsletter, or serve, the details you enter
-            are sent through Formspree to the church office inbox so staff can
-            respond. Formspree processes the submission on our behalf under its
-            own privacy policy at{" "}
-            <a
-              href="https://formspree.io/legal/privacy-policy/"
-              className={linkClass}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              formspree.io/legal/privacy-policy
-            </a>
-            . Please do not include sensitive information, such as medical
-            details or financial account numbers, in a form.
+        <section>
+          <h2>Online giving and external links</h2>
+          <p>
+            Online giving links take you to Vanco, which handles the payment
+            information you enter on its giving site. See the{" "}
+            <a href="https://www.vancopayments.com/privacy">Vanco Privacy Policy</a>.
+            Linked services such as Google Maps and social media platforms
+            handle information according to their own privacy policies.
           </p>
+        </section>
 
-          <h2 className="mt-10 font-display text-2xl text-pine">
-            Website analytics and logs
-          </h2>
-          <p className="mt-3 text-ink/80 leading-relaxed">
-            If the church has enabled Google Analytics on this website, Google
-            receives standard usage information such as pages visited, an
-            approximate location derived from your IP address, and device type.
-            We use it only to understand which pages are helpful. The mobile app
-            does not load Google Analytics. Our hosting provider also keeps
-            standard server logs, which can include IP addresses and request
-            times, for security and reliability.
+        <section>
+          <h2>Privacy questions and requests</h2>
+          <p>
+            Contact the church office to ask about information you have shared,
+            request a correction or deletion, or stop receiving church updates.
           </p>
-
-          <h2 className="mt-10 font-display text-2xl text-pine">
-            Online giving
-          </h2>
-          <p className="mt-3 text-ink/80 leading-relaxed">
-            Give Online opens Vanco, also called MyVanco, in your browser. Payment
-            details are entered there and handled by Vanco, not by this app or
-            website. The church receives contribution records through Planning
-            Center and Vanco for giving statements and church business.
-          </p>
-
-          <h2 className="mt-10 font-display text-2xl text-pine">Children</h2>
-          <p className="mt-3 text-ink/80 leading-relaxed">
-            The app and website are intended for adults and families and are not
-            directed to children under 13. Children&apos;s ministry check-in and
-            family information are managed by the church in Planning Center with
-            a parent or guardian. Please do not submit a child&apos;s personal
-            information through a website form.
-          </p>
-
-          <h2 className="mt-10 font-display text-2xl text-pine">
-            Your choices
-          </h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-ink/80 leading-relaxed">
-            <li>Sign out of Church Center, or clear the app&apos;s data, to end a session.</li>
-            <li>
-              Email the office to ask what directory information the church has
-              about your household, or to correct or remove it.
-            </li>
-            <li>
-              Use the unsubscribe link in a newsletter, or ask the office, to stop
-              receiving email updates.
-            </li>
-          </ul>
-
-          <h2 className="mt-10 font-display text-2xl text-pine">
-            Changes to this policy
-          </h2>
-          <p className="mt-3 text-ink/80 leading-relaxed">
-            We may update this policy as the app or Church Center changes. When we
-            do, we will post the new version here with a new effective date.
-          </p>
-
-          <h2 className="mt-10 font-display text-2xl text-pine">Contact</h2>
-          <p className="mt-3 text-ink/80 leading-relaxed">
-            Questions about this policy can go to {site.name},{" "}
-            {site.address.full}, by email at{" "}
-            <a href={`mailto:${site.email}`} className={linkClass}>
-              {site.email}
-            </a>
-            , or by phone at{" "}
-            <a href={`tel:${site.phoneTel}`} className={linkClass}>
-              {site.phone}
-            </a>
-            .
-          </p>
-        </div>
-      </section>
+          <address className="mt-4 not-italic">
+            {site.name}
+            <br />
+            {site.address.full}
+            <br />
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <br />
+            <a href={`tel:${site.phoneTel}`}>{site.phone}</a>
+          </address>
+        </section>
+      </div>
     </PageShell>
   );
 }

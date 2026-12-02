@@ -31,6 +31,14 @@ export const site = {
     label: "Pastor Dan’s site",
   },
   giveUrl: "https://secure.myvanco.com/L-ZB2Z/home",
+  /** Church Center org the office keeps current for events, groups, and signups. */
+  churchCenter: {
+    root: "https://crestviewbaptistchurch.churchcenter.com",
+    calendar: "https://crestviewbaptistchurch.churchcenter.com/calendar",
+    groups: "https://crestviewbaptistchurch.churchcenter.com/groups",
+    registrations:
+      "https://crestviewbaptistchurch.churchcenter.com/registrations",
+  },
   textToGive: "18285374412",
   textToGiveDisplay: "1 828 537 4412",
   bfmUrl: "https://bfm.sbc.net/",
@@ -98,6 +106,7 @@ export const navGroups = [
       { href: "/baptism", label: "Baptism" },
       { href: "/give-online", label: "Ways to Give" },
       { href: "/contact", label: "Contact" },
+      { href: "/church-center", label: "Church Center" },
     ],
   },
   {

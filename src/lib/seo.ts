@@ -115,6 +115,18 @@ export const publicRoutes = [
     priority: 0.8,
   },
   {
+    path: "/privacy",
+    title: "Privacy Policy",
+    changeFrequency: "yearly" as const,
+    priority: 0.3,
+  },
+  {
+    path: "/church-center",
+    title: "Church Center",
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  },
+  {
     path: "/sermons-media",
     title: "Sermons & Media",
     changeFrequency: "weekly" as const,
@@ -149,12 +161,6 @@ export const publicRoutes = [
     title: "Give Online",
     changeFrequency: "yearly" as const,
     priority: 0.7,
-  },
-  {
-    path: "/privacy",
-    title: "Privacy Policy",
-    changeFrequency: "yearly" as const,
-    priority: 0.3,
   },
 ] as const;
 

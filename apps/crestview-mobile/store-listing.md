@@ -1,8 +1,9 @@
 # Store listing copy
 
 Draft listing text for the App Store and Google Play. Character limits are noted
-per field. The privacy policy URL is live after this merges and deploys:
-`https://crestviewcanton.com/privacy`.
+per field. The [privacy policy](https://crestviewcanton.com/privacy) is live.
+Confirm directory access and session behavior on internal iOS and Android builds
+before using copy that mentions either feature.
 
 | Field | Value |
 | --- | --- |
@@ -58,10 +59,8 @@ church,Canton,NC,Baptist,groups,calendar,events,classes,directory,giving,sermons
 
 **Copyright:** © 2026 Crestview Baptist Church
 
-**App Privacy answers:** Data Not Collected. The app has no analytics, ads, or
-tracking SDKs, and the Church Center session cookie stays on the device. Confirm
-this in App Store Connect against the current build, since adding any SDK
-changes the answer.
+**App Privacy answers:** Pending review of the final iOS build, including data
+handled through the embedded Church Center pages.
 
 ## Google Play
 
@@ -103,10 +102,8 @@ Built by Bear Pixel Media.
 **Contact details:** `crestviewcanton@gmail.com`, `(828) 648-1110`,
 `https://crestviewcanton.com`
 
-**Data safety:** No data collected, no data shared, no ads. The app has no
-analytics or tracking SDKs and does not request location, contacts, photos,
-camera, or microphone. Keep the disclosure in step with the build if any SDK is
-added later.
+**Data safety:** Pending review of the final Android build, including data
+handled through the embedded Church Center pages.
 
 **App access:** Some screens need a Church Center login. Provide Play review with
 a member test account, and note that Calendar, Groups, and Classes open without

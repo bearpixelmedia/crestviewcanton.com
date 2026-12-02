@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChurchCenterNote } from "@/components/ChurchCenterNote";
 import { PageHero } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
 import { site } from "@/lib/site";
@@ -18,7 +19,7 @@ export default function NewsPage() {
       <PageHero
         eyebrow="News & Announcements"
         title="Stay connected with Crestview."
-        lead="Dated campaigns and one-off announcements change week to week. For the latest, check the Sunday bulletin, Facebook, and Church Center, then reach out to the office if you have something to share."
+        lead="Dated campaigns and one-off announcements change week to week. For the latest, check the Sunday bulletin, Facebook, and the church website, then reach out to the office if you have something to share."
       />
 
       <section className="bg-paper">
@@ -34,6 +35,15 @@ export default function NewsPage() {
                 page for the weekly rhythm (Sunday, Wednesday, monthly groups,
                 and Teachlife Radio).
               </p>
+              <a
+                href={site.churchCenter.calendar}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex text-sm font-semibold text-dawn-deep hover:text-canopy"
+              >
+                Dated events on Church Center
+              </a>
+              <ChurchCenterNote className="mt-3" />
             </article>
             <article className="border-t border-pine/15 pt-6">
               <h2 className="font-display text-2xl text-pine">On Facebook</h2>

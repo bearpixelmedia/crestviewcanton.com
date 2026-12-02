@@ -1,15 +1,15 @@
 import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
-import type { PropsWithChildren } from 'react';
+import type { ReactNode } from 'react';
 
 // This file is web-only and used to configure the root HTML for every
 // web page during static rendering.
 // The contents of this function only run in Node.js environments and
 // do not have access to the DOM or browser APIs.
-export default function Root({ children }: PropsWithChildren) {
-  // SDK 58 moved generated metadata, React Native Web styles, fonts, and the
-  // JavaScript bundles into the server document context. Without rendering
-  // these nodes the exported HTML has no styles or client bundle.
-  const { headNodes, bodyNodes, htmlAttributes, bodyAttributes } =
+export default function Root({ children }: { children: ReactNode }) {
+  // A custom root document replaces expo-router's default one, so it has to place
+  // the assets the renderer collected (the JS entry/chunks and CSS) itself.
+  // Without these nodes the exported HTML hydrates nothing.
+  const { bodyAttributes, bodyNodes, htmlAttributes, headNodes } =
     useServerDocumentContext();
 
   return (
@@ -27,7 +27,6 @@ export default function Root({ children }: PropsWithChildren) {
 
         {/* Using raw CSS styles as an escape-hatch to ensure the background color never flickers in dark-mode. */}
         <style dangerouslySetInnerHTML={{ __html: responsiveBackground }} />
-        {/* Add any additional <head> elements that you want globally available on web... */}
         {headNodes}
       </head>
       <body {...bodyAttributes}>
@@ -40,10 +39,10 @@ export default function Root({ children }: PropsWithChildren) {
 
 const responsiveBackground = `
 body {
-  background-color: #fff;
+  background-color: #f2f6f7;
 }
 @media (prefers-color-scheme: dark) {
   body {
-    background-color: #000;
+    background-color: #071510;
   }
 }`;

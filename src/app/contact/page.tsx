@@ -1,3 +1,4 @@
+import { ChurchCenterNote } from "@/components/ChurchCenterNote";
 import { ContactForm } from "@/components/ContactForm";
 import { GiveOnlineCta } from "@/components/GiveOnlineCta";
 import { PageHero } from "@/components/PageHero";
@@ -12,29 +13,6 @@ export const metadata: Metadata = pageMeta({
     "Contact Crestview Baptist Church at 3258 Pisgah Drive, Canton, NC 28716. Call (828) 648-1110 or email the church office.",
   path: "/contact",
 });
-
-const ministryContacts = [
-  {
-    label: "General / Office",
-    detail: `${site.email} · ${site.phone}`,
-  },
-  {
-    label: "Children’s Ministry",
-    detail: "crestview4kidz@gmail.com",
-  },
-  {
-    label: "Youth Ministry",
-    detail: "crestviewyouth3258@gmail.com · 828-371-1235",
-  },
-  {
-    label: "Crestview Worship",
-    detail: "crestviewworship2@gmail.com",
-  },
-  {
-    label: "Senior Adults",
-    detail: site.pastorEmail,
-  },
-] as const;
 
 export default function ContactPage() {
   return (
@@ -93,26 +71,73 @@ export default function ContactPage() {
               </div>
             </dl>
 
-            <h3 className="mt-12 font-display text-2xl text-pine">
-              Ministry Contacts
+            <div className="mt-12 border border-pine/15 bg-fog px-6 py-6">
+              <p className="text-sm leading-relaxed text-ink/80">
+                Signing up for something? Joining a group or signing up for a
+                class happens in{" "}
+                <a
+                  href={site.churchCenter.groups}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-canopy underline-offset-2 hover:underline"
+                >
+                  Church Center groups
+                </a>{" "}
+                and{" "}
+                <a
+                  href={site.churchCenter.registrations}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-canopy underline-offset-2 hover:underline"
+                >
+                  Church Center registrations
+                </a>
+                , not through this page.
+              </p>
+              <ChurchCenterNote className="mt-3" />
+            </div>
+
+            <h3 className="mt-10 font-display text-2xl text-pine">
+              Questions about a ministry?
             </h3>
-            <ul className="mt-5 space-y-4">
-              {ministryContacts.map((c) => (
-                <li key={c.label} className="text-sm">
-                  <p className="font-semibold text-canopy">{c.label}</p>
-                  <p className="text-ink/75">{c.detail}</p>
-                </li>
-              ))}
-            </ul>
+            <p className="mt-3 text-sm leading-relaxed text-ink/75">
+              For questions rather than signups — children’s, students,
+              worship, senior adults, or anything else — start with the church
+              office and we’ll connect you with the right leader. Call{" "}
+              <a
+                href={`tel:${site.phoneTel}`}
+                className="font-semibold text-canopy"
+              >
+                {site.phone}
+              </a>{" "}
+              or email{" "}
+              <a
+                href={`mailto:${site.email}`}
+                className="font-semibold text-canopy"
+              >
+                {site.email}
+              </a>
+              .
+            </p>
           </div>
 
           <div className="bg-fog px-6 py-8 sm:px-8">
             <div id="new-members" className="scroll-mt-28">
               <h2 className="font-display text-2xl text-pine">Send a Message</h2>
               <p className="mt-2 text-sm text-ink/70">
-                We&apos;ll respond as soon as we can. If you are signing up for
-                the Exploratory New Members class, mention that in your message
-                (or call the office) and we will connect you with Pastor Dan.
+                We&apos;ll respond as soon as we can. Signing up for the
+                Exploratory New Members class?{" "}
+                <a
+                  href={site.churchCenter.registrations}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-canopy underline-offset-2 hover:underline"
+                >
+                  Register on Church Center
+                </a>
+                {" "}
+                — or mention it in your message and we&apos;ll connect you with
+                Pastor Dan.
               </p>
             </div>
             <ContactForm intent="contact" className="mt-6" />

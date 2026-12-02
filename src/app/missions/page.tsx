@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ChurchCenterNote } from "@/components/ChurchCenterNote";
 import { PageHero } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
 import { photos } from "@/lib/photos";
@@ -43,14 +44,19 @@ export default function MissionsPage() {
             />
           </div>
           <p className="text-sm text-ink/70">
-            Outreach Coordinators, Jason &amp; Holly Haley ·{" "}
+            Outreach Coordinators, Jason &amp; Holly Haley. Outreach teams and
+            signups are listed in{" "}
             <a
-              href="mailto:hoddiewells86@gmail.com"
-              className="font-semibold text-canopy"
+              href={site.churchCenter.groups}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-canopy underline-offset-2 hover:underline"
             >
-              hoddiewells86@gmail.com
+              Church Center groups
             </a>
+            ; for questions, contact the church office.
           </p>
+          <ChurchCenterNote className="mt-3" />
 
           <h2 className="mt-10 font-display text-3xl text-pine">
             Living Our Vision
@@ -72,7 +78,16 @@ export default function MissionsPage() {
             From senior adult ministry and family outreach to community care,
             Crestview looks for practical ways to love our neighbors. Contact the
             church office to learn about current local needs and volunteer
-            opportunities.
+            opportunities, or browse outreach groups on{" "}
+            <a
+              href={site.churchCenter.groups}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-canopy underline-offset-2 hover:underline"
+            >
+              Church Center
+            </a>
+            .
           </p>
         </div>
       </section>

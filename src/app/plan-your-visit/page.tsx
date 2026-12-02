@@ -1,3 +1,4 @@
+import { ChurchCenterNote } from "@/components/ChurchCenterNote";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
@@ -79,6 +80,18 @@ export default function PlanYourVisitPage() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-6 text-sm leading-relaxed text-ink/70">
+                Special services and one-off gatherings are posted on the{" "}
+                <a
+                  href={site.churchCenter.calendar}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-canopy underline-offset-2 hover:underline"
+                >
+                  Church Center calendar
+                </a>
+                . Check it before you come.
+              </p>
             </div>
           </div>
 
@@ -120,6 +133,20 @@ export default function PlanYourVisitPage() {
                 submitLabel="Send visit note"
                 className="mt-6"
               />
+              <p className="mt-5 text-sm leading-relaxed text-ink/60">
+                This note goes to the church office. Classes and events you can
+                sign up for are listed in{" "}
+                <a
+                  href={site.churchCenter.registrations}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-canopy underline-offset-2 hover:underline"
+                >
+                  Church Center
+                </a>
+                .
+              </p>
+              <ChurchCenterNote className="mt-3" />
             </div>
           </div>
         </div>

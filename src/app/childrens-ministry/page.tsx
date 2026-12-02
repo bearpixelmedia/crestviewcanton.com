@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ChurchCenterNote } from "@/components/ChurchCenterNote";
 import { PageHero } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
 import { site } from "@/lib/site";
@@ -113,6 +114,29 @@ export default function ChildrensMinistryPage() {
               special needs. Children’s Church classes include Nursery, PreK–1st
               Grade, and 2nd–3rd Grade during Morning Worship.
             </p>
+            <p className="mt-4 text-sm leading-relaxed text-ink/75">
+              Vacation Bible School, TeamKID, and other kids event sign-ups are
+              posted on{" "}
+              <a
+                href={site.churchCenter.registrations}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-canopy underline-offset-2 hover:underline"
+              >
+                Church Center registrations
+              </a>
+              . Crestview Kids classes and serving teams are listed in{" "}
+              <a
+                href={site.churchCenter.groups}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-canopy underline-offset-2 hover:underline"
+              >
+                Church Center groups
+              </a>
+              .
+            </p>
+            <ChurchCenterNote className="mt-4" />
           </div>
         </div>
       </section>
