@@ -41,9 +41,18 @@ export default function NewsPage() {
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex text-sm font-semibold text-dawn-deep hover:text-canopy"
               >
-                Dated events on Church Center
+                See upcoming events on Church Center
               </a>
-              <ChurchCenterNote className="mt-3" />
+              <p className="mt-3 text-sm leading-relaxed text-ink/60">
+                Need help getting started?{" "}
+                <Link
+                  href="/church-center"
+                  className="font-semibold text-canopy underline-offset-2 hover:underline"
+                >
+                  Read our Church Center guide
+                </Link>
+                .
+              </p>
             </article>
             <article className="border-t border-pine/15 pt-6">
               <h2 className="font-display text-2xl text-pine">On Facebook</h2>
