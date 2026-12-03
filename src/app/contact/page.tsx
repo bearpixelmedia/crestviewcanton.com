@@ -73,8 +73,7 @@ export default function ContactPage() {
 
             <div className="mt-12 border border-pine/15 bg-fog px-6 py-6">
               <p className="text-sm leading-relaxed text-ink/80">
-                Signing up for something? Joining a group or signing up for a
-                class happens in{" "}
+                Looking for a group or an event? Explore{" "}
                 <a
                   href={site.churchCenter.groups}
                   target="_blank"
@@ -92,7 +91,7 @@ export default function ContactPage() {
                 >
                   Church Center registrations
                 </a>
-                , not through this page.
+.
               </p>
               <ChurchCenterNote className="mt-3" />
             </div>
@@ -128,16 +127,12 @@ export default function ContactPage() {
                 We&apos;ll respond as soon as we can. Signing up for the
                 Exploratory New Members class?{" "}
                 <a
-                  href={site.churchCenter.registrations}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`mailto:${site.email}?subject=${encodeURIComponent("Exploratory New Members class")}`}
                   className="font-semibold text-canopy underline-offset-2 hover:underline"
                 >
-                  Register on Church Center
+                  Email Sharon to sign up
                 </a>
-                {" "}
-                — or mention it in your message and we&apos;ll connect you with
-                Pastor Dan.
+                .
               </p>
             </div>
             <ContactForm intent="contact" className="mt-6" />

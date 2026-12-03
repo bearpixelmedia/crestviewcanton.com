@@ -11,10 +11,37 @@ type Props = {
   className?: string;
 };
 
-const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID?.trim();
+const configuredId = process.env.NEXT_PUBLIC_FORMSPREE_ID?.trim();
+const FORMSPREE_ID = configuredId && /^[a-z0-9]+$/i.test(configuredId)
+  ? configuredId
+  : undefined;
 
-/** Sharon / church office inbox (same address on staff + contact). */
-const OFFICE_EMAIL = site.email;
+const officeContact = {
+  contact: { label: "Email Sharon", subject: "Contact the church office" },
+  newsletter: { label: "Email Sharon to join the mailing list", subject: "Join the Crestview mailing list" },
+  visit: { label: "Email Sharon about your visit", subject: "Plan a visit to Crestview" },
+  prayer: { label: "Email Sharon with a prayer request", subject: "Prayer request" },
+} as const;
+
+function OfficeContact({ intent }: { intent: NonNullable<Props["intent"]> }) {
+  const { label, subject } = officeContact[intent];
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-3 text-sm">
+      <a
+        href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}`}
+        className="inline-flex rounded-sm bg-pine px-5 py-3 font-semibold text-fog hover:bg-canopy"
+      >
+        {label}
+      </a>
+      <a
+        href={`tel:${site.phoneTel}`}
+        className="inline-flex py-3 font-semibold text-canopy underline underline-offset-2"
+      >
+        Call {site.phone}
+      </a>
+    </div>
+  );
+}
 
 export function ContactForm({
   intent = "contact",
@@ -25,7 +52,16 @@ export function ContactForm({
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle",
   );
-  const [errorMsg, setErrorMsg] = useState("");
+  if (!FORMSPREE_ID) {
+    return (
+      <div className={className}>
+        <p className="mb-3 text-sm text-ink/75">
+          Please reach out to the church office by email or phone.
+        </p>
+        <OfficeContact intent={intent} />
+      </div>
+    );
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -47,15 +83,6 @@ export function ContactForm({
     const subject = `[Crestview] ${formName}`;
 
     setStatus("sending");
-    setErrorMsg("");
-
-    if (!FORMSPREE_ID) {
-      setStatus("error");
-      setErrorMsg(
-        `Form delivery is not connected yet. Set NEXT_PUBLIC_FORMSPREE_ID on Vercel (notification email: ${OFFICE_EMAIL}). Or call ${site.phone}.`,
-      );
-      return;
-    }
 
     try {
       const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
@@ -79,13 +106,8 @@ export function ContactForm({
       }
       setStatus("sent");
       form.reset();
-    } catch (err) {
+    } catch {
       setStatus("error");
-      setErrorMsg(
-        err instanceof Error
-          ? err.message
-          : `Could not send. Email ${OFFICE_EMAIL} or call ${site.phone}.`,
-      );
     }
   }
 
@@ -187,7 +209,12 @@ export function ContactForm({
       ) : null}
 
       {status === "error" ? (
-        <p className="text-sm text-dawn-deep">{errorMsg}</p>
+        <div className="space-y-3">
+          <p role="alert" className="text-sm text-dawn-deep">
+            We couldn’t send your message. You can try again or contact the church office directly.
+          </p>
+          <OfficeContact intent={intent} />
+        </div>
       ) : null}
 
       <button
