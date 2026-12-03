@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { cacheLife } from "next/cache";
 import { CampusMap } from "@/components/CampusMap";
 import { ContactForm } from "@/components/ContactForm";
 import { GiveOnlineCta } from "@/components/GiveOnlineCta";
@@ -63,12 +64,63 @@ const pathways = [
   },
 ] as const;
 
+const updates = [
+  {
+    title: "Revolve Women",
+    startsAt: "2026-12-14T18:00:00-05:00",
+    expiresAt: "2026-12-15T00:00:00-05:00",
+    when: "Monday, December 14 at 6 p.m.",
+    description: "Revolve Women meets on the second Monday of each month.",
+  },
+  {
+    title: "Christmas Eve Candlelight Service",
+    startsAt: "2026-12-24T18:00:00-05:00",
+    expiresAt: "2026-12-25T00:00:00-05:00",
+    when: "Thursday, December 24, 6–7 p.m.",
+    description: "Everyone is welcome to join us for a candlelight service.",
+  },
+] as const;
+
+async function HomeUpdates() {
+  "use cache";
+  cacheLife({ stale: 60, revalidate: 300, expire: 900 });
+
+  const now = Date.now();
+  const current = updates.filter(({ expiresAt }) => now < Date.parse(expiresAt));
+  if (current.length === 0) return null;
+
+  return (
+    <section
+      aria-labelledby="home-updates-heading"
+      className="border-b border-pine/10 bg-fog"
+    >
+      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
+        <h2 id="home-updates-heading" className="font-display text-3xl text-pine">
+          Updates
+        </h2>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          {current.map(({ title, startsAt, when, description }) => (
+            <li key={startsAt} className="border-l-2 border-gold bg-paper px-4 py-3">
+              <h3 className="font-display text-xl text-pine">{title}</h3>
+              <time dateTime={startsAt} className="mt-1 block text-sm font-semibold text-canopy">
+                {when}
+              </time>
+              <p className="mt-1 text-sm leading-relaxed text-ink/75">{description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export default function HomePage() {
   return (
     <PageShell hero>
       <LiveStreamBanner />
       <HomeBanner />
       <Hero />
+      <HomeUpdates />
 
       <section className="relative overflow-hidden bg-paper">
         <div aria-hidden className="absolute inset-0 ridge" />
@@ -256,10 +308,6 @@ export default function HomePage() {
               submitLabel="Join Us"
               className="mt-8 max-w-md"
             />
-            <p className="mt-3 text-xs text-ink/50">
-              By clicking Join Us, you’re choosing to stay connected with our
-              community.
-            </p>
           </div>
 
           <div className="overflow-hidden rounded-sm bg-[color-mix(in_srgb,var(--color-fog)_88%,#9ec0d8)] ring-1 ring-pine/15 lg:grid lg:grid-cols-[minmax(14rem,0.85fr)_minmax(0,1.15fr)] lg:items-stretch">
