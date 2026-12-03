@@ -67,7 +67,7 @@ export default function EventsPage() {
                 Joyful Hearts (Senior Adults) Luncheon, first Tuesday @ 11:30 AM
               </li>
               <li className="border-b border-pine/10 pb-3">
-                Revolve Women, first Monday @ 6:00 PM
+                Revolve Women, second Monday @ 6:00 PM
               </li>
               <li className="border-b border-pine/10 pb-3">
                 Women’s Bible Study, see current bulletin / office
