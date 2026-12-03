@@ -91,11 +91,6 @@ export default function NewsPage() {
               </Link>
             </article>
           </div>
-          <p className="mt-12 text-xs text-ink/50">
-            Featured dated announcements are intentionally omitted here until the
-            office supplies current copy, we won’t invent campaigns or event
-            dates.
-          </p>
         </div>
       </section>
     </PageShell>
