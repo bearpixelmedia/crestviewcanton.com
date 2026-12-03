@@ -13,6 +13,8 @@ export const metadata: Metadata = pageMeta({
   path: "/membership",
 });
 
+const classSignupHref = `mailto:${site.email}?subject=${encodeURIComponent("Exploratory New Members class")}`;
+
 const steps = [
   {
     title: "Start by visiting",
@@ -49,14 +51,12 @@ const steps = [
         church family as we REACH-EQUIP-SEND together. We offer an Exploratory
         New Members class about every six weeks, taught by the Pastor.{" "}
         <a
-          href={site.churchCenter.registrations}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={classSignupHref}
           className="font-semibold text-canopy underline-offset-2 hover:underline"
         >
-          Sign up for the next New Members class
+          Email Sharon to sign up for the next New Members class
         </a>{" "}
-        on Church Center, or{" "}
+        or{" "}
         <Link
           href="/contact#new-members"
           className="font-semibold text-canopy underline-offset-2 hover:underline"
@@ -164,12 +164,10 @@ export default function MembershipPage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href={site.churchCenter.registrations}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={classSignupHref}
               className="rounded-sm bg-pine px-5 py-3 text-sm font-semibold text-fog"
             >
-              Class signups on Church Center
+              Email Sharon about the New Members class
             </a>
             <Link
               href="/our-beliefs"
