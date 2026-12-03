@@ -91,8 +91,7 @@ export default function OurBeliefsPage() {
               rel="noreferrer"
             >
               PDF edition
-            </a>{" "}
-            Sharon shared from the office.
+            </a>.
           </p>
         </div>
       </section>
