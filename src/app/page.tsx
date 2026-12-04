@@ -112,12 +112,19 @@ const updates: readonly HomeUpdate[] = [
   },
 ];
 
-async function HomeUpdates() {
+async function getCurrentHomeUpdates() {
   "use cache";
   cacheLife({ stale: 60, revalidate: 300, expire: 900 });
 
   const now = Date.now();
-  const current = updates.filter(({ expiresAt }) => now < Date.parse(expiresAt));
+  return {
+    current: updates.filter(({ expiresAt }) => now < Date.parse(expiresAt)),
+    showChristmasGraphic: now < Date.parse(christmasWorshipExpiresAt),
+  };
+}
+
+async function HomeUpdates() {
+  const { current, showChristmasGraphic } = await getCurrentHomeUpdates();
   if (current.length === 0) return null;
 
   return (
@@ -129,7 +136,7 @@ async function HomeUpdates() {
         <h2 id="home-updates-heading" className="font-display text-3xl text-pine">
           Updates
         </h2>
-        {now < Date.parse(christmasWorshipExpiresAt) && (
+        {showChristmasGraphic && (
           <a
             href={christmasGraphic}
             aria-label="View the full-size Christmas at Crestview graphic"
