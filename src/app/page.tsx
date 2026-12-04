@@ -64,7 +64,30 @@ const pathways = [
   },
 ] as const;
 
-const updates = [
+type HomeUpdate = {
+  title: string;
+  startsAt: string;
+  expiresAt: string;
+  when: string;
+  description: string;
+  location?: string;
+  artwork?: { src: string; width: number; height: number };
+};
+
+const updates: readonly HomeUpdate[] = [
+  {
+    title: "In the Presence of the King",
+    startsAt: "2026-12-13T19:00:00-05:00",
+    expiresAt: "2026-12-14T00:00:00-05:00",
+    when: "Sunday, December 13 at 7 p.m.",
+    description: "Crestview Worship presents a Christmas program celebrating the greatest gift of all, Jesus Christ.",
+    location: "Crestview Baptist Church, 3258 Pisgah Drive, Canton, NC 28716",
+    artwork: {
+      src: "/events/crestview-in-the-presence-of-the-king-2026.webp",
+      width: 642,
+      height: 803,
+    },
+  },
   {
     title: "Revolve Women",
     startsAt: "2026-12-14T18:00:00-05:00",
@@ -74,12 +97,17 @@ const updates = [
   },
   {
     title: "Christmas Eve Candlelight Service",
-    startsAt: "2026-12-24T18:00:00-05:00",
+    startsAt: "2026-12-24T19:00:00-05:00",
     expiresAt: "2026-12-25T00:00:00-05:00",
-    when: "Thursday, December 24, 6–7 p.m.",
+    when: "Thursday, December 24 at 7 p.m.",
     description: "Everyone is welcome to join us for a candlelight service.",
+    artwork: {
+      src: "/events/crestview-christmas-eve-2026.webp",
+      width: 1080,
+      height: 1350,
+    },
   },
-] as const;
+];
 
 async function HomeUpdates() {
   "use cache";
@@ -98,14 +126,33 @@ async function HomeUpdates() {
         <h2 id="home-updates-heading" className="font-display text-3xl text-pine">
           Updates
         </h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-          {current.map(({ title, startsAt, when, description }) => (
-            <li key={startsAt} className="border-l-2 border-gold bg-paper px-4 py-3">
-              <h3 className="font-display text-xl text-pine">{title}</h3>
-              <time dateTime={startsAt} className="mt-1 block text-sm font-semibold text-canopy">
-                {when}
-              </time>
-              <p className="mt-1 text-sm leading-relaxed text-ink/75">{description}</p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))]">
+          {current.map(({ title, startsAt, when, description, location, artwork }) => (
+            <li key={startsAt} className="flex items-start gap-3 border-l-2 border-gold bg-paper px-4 py-3">
+              <div className="min-w-0 flex-1">
+                <h3 className="font-display text-xl text-pine">{title}</h3>
+                <time dateTime={startsAt} className="mt-1 block text-sm font-semibold text-canopy">
+                  {when}
+                </time>
+                <p className="mt-1 text-sm leading-relaxed text-ink/75">{description}</p>
+                {location && <p className="mt-1 text-sm leading-relaxed text-ink/75">{location}</p>}
+              </div>
+              {artwork && (
+                <a
+                  href={artwork.src}
+                  aria-label={`View full-size artwork for ${title}`}
+                  className="w-20 shrink-0 overflow-hidden rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canopy sm:w-24"
+                >
+                  <Image
+                    src={artwork.src}
+                    alt=""
+                    width={artwork.width}
+                    height={artwork.height}
+                    sizes="(min-width: 640px) 96px, 80px"
+                    className="h-auto w-full"
+                  />
+                </a>
+              )}
             </li>
           ))}
         </ul>
