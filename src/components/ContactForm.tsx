@@ -7,6 +7,7 @@ type Props = {
   /** Used in Formspree _subject */
   intent?: "contact" | "visit" | "newsletter" | "prayer";
   fields?: ("name" | "email" | "phone" | "message")[];
+  emailBody?: string;
   submitLabel?: string;
   className?: string;
 };
@@ -23,12 +24,13 @@ const officeContact = {
   prayer: { label: "Email Sharon with a prayer request", subject: "Prayer request" },
 } as const;
 
-function OfficeContact({ intent }: { intent: NonNullable<Props["intent"]> }) {
+function OfficeContact({ intent, emailBody }: { intent: NonNullable<Props["intent"]>; emailBody?: string }) {
   const { label, subject } = officeContact[intent];
+  const bodyParam = emailBody ? "&body=" + encodeURIComponent(emailBody) : "";
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-3 text-sm">
       <a
-        href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}`}
+        href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}${bodyParam}`}
         className="inline-flex rounded-sm bg-pine px-5 py-3 font-semibold text-fog hover:bg-canopy"
       >
         {label}
@@ -45,6 +47,7 @@ function OfficeContact({ intent }: { intent: NonNullable<Props["intent"]> }) {
 
 export function ContactForm({
   intent = "contact",
+  emailBody,
   fields = ["name", "email", "phone", "message"],
   submitLabel = "Send Message",
   className = "",
@@ -58,7 +61,7 @@ export function ContactForm({
         <p className="mb-3 text-sm text-ink/75">
           Please reach out to the church office by email or phone.
         </p>
-        <OfficeContact intent={intent} />
+        <OfficeContact intent={intent} emailBody={emailBody} />
       </div>
     );
   }
@@ -213,7 +216,7 @@ export function ContactForm({
           <p role="alert" className="text-sm text-dawn-deep">
             We couldn’t send your message. You can try again or contact the church office directly.
           </p>
-          <OfficeContact intent={intent} />
+          <OfficeContact intent={intent} emailBody={emailBody} />
         </div>
       ) : null}
 

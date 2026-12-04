@@ -13,7 +13,17 @@ export const metadata: Metadata = pageMeta({
   path: "/plan-your-visit",
 });
 
-export default function PlanYourVisitPage() {
+const campaignKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+
+export default async function PlanYourVisitPage({ searchParams }: PageProps<"/plan-your-visit">) {
+  const params = await searchParams;
+  const tags: string[] = [];
+  for (const key of campaignKeys) {
+    const raw = params[key];
+    const value = (Array.isArray(raw) ? raw[0] : raw)?.trim();
+    if (value) tags.push(key + "=" + value.replace(/\s+/g, " ").slice(0, 256));
+  }
+
   return (
     <PageShell>
       <PageHero
@@ -130,6 +140,7 @@ export default function PlanYourVisitPage() {
               </p>
               <ContactForm
                 intent="visit"
+                emailBody={tags.length ? "\r\n\r\nCampaign tags\r\n" + tags.join("\r\n") : undefined}
                 submitLabel="Send visit note"
                 className="mt-6"
               />
