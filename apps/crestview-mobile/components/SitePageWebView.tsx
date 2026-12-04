@@ -1,7 +1,9 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { useCallback, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { type ComponentRef, useCallback, useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  BackHandler,
   Linking,
   Platform,
   StyleSheet,
@@ -12,6 +14,7 @@ import { WebView } from 'react-native-webview';
 
 import { BrandMark } from '@/components/BrandMark';
 import { CtaButton } from '@/components/CtaButton';
+import { config } from '@/constants/config';
 import { colors, fonts, layout, tracking } from '@/constants/theme';
 
 type Props = {
@@ -20,53 +23,80 @@ type Props = {
 };
 
 const WEBSITE_HOST = 'crestviewcanton.com';
-const CHURCH_CENTER_HOST = 'crestviewbaptistchurch.churchcenter.com';
+const CHURCH_CENTER_HOST = hostnameOf(config.churchCenterUrl);
 
-function isSiteHost(hostname: string): boolean {
-  const host = hostname.toLowerCase();
-  return [WEBSITE_HOST, CHURCH_CENTER_HOST].some(
-    (siteHost) => host === siteHost || host.endsWith(`.${siteHost}`),
-  );
+function hostnameOf(url: string): string | null {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return null;
+  }
 }
 
-/** Keep the church's own pages inside the app; send every other host to the browser. */
-function shouldLoadInWebView(requestUrl: string): boolean {
+function shouldLoadInWebView(requestUrl: string, isChurchCenter: boolean): boolean {
   if (!requestUrl || requestUrl === 'about:blank') {
     return true;
   }
 
   try {
-    return isSiteHost(new URL(requestUrl).hostname);
+    const { hostname, protocol } = new URL(requestUrl);
+    const isCrestviewPage =
+      hostname === WEBSITE_HOST ||
+      hostname.endsWith(`.${WEBSITE_HOST}`) ||
+      hostname === CHURCH_CENTER_HOST;
+    const isPlanningCenter =
+      hostname === 'planningcenteronline.com' ||
+      hostname.endsWith('.planningcenteronline.com');
+
+    return protocol === 'https:' && (isCrestviewPage || (isChurchCenter && isPlanningCenter));
   } catch {
     return true;
   }
 }
 
 function hostLabel(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, '');
-  } catch {
-    return WEBSITE_HOST;
-  }
+  return hostnameOf(url)?.replace(/^www\./, '') || WEBSITE_HOST;
 }
 
 export function SitePageWebView({ url, title }: Props) {
+  const webViewRef = useRef<ComponentRef<typeof WebView>>(null);
+  const canGoBack = useRef(false);
+  const isChurchCenter = CHURCH_CENTER_HOST !== null && hostnameOf(url) === CHURCH_CENTER_HOST;
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
 
   const onShouldStartLoadWithRequest = useCallback(
     (request: { url: string }) => {
-      if (shouldLoadInWebView(request.url)) {
+      if (shouldLoadInWebView(request.url, isChurchCenter)) {
         return true;
       }
       void Linking.openURL(request.url);
       return false;
     },
-    [],
+    [isChurchCenter],
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      if (Platform.OS !== 'android') {
+        return;
+      }
+
+      const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+        if (!canGoBack.current || !webViewRef.current) {
+          return false;
+        }
+        webViewRef.current.goBack();
+        return true;
+      });
+
+      return () => subscription.remove();
+    }, []),
   );
 
   const retry = useCallback(() => {
+    canGoBack.current = false;
     setError(null);
     setLoading(true);
     setReloadKey((key) => key + 1);
@@ -87,8 +117,8 @@ export function SitePageWebView({ url, title }: Props) {
         </LinearGradient>
         <View style={styles.fallbackBody}>
           <Text style={styles.fallbackBodyText}>
-            This page lives on Church Center. It opens inside the Crestview app on
-            your phone — on the web, use the button below.
+            This page opens inside the Crestview app on your phone. On the web,
+            use the button below.
           </Text>
           <CtaButton
             label="Open in browser"
@@ -131,6 +161,7 @@ export function SitePageWebView({ url, title }: Props) {
 
       <WebView
         key={reloadKey}
+        ref={webViewRef}
         source={{ uri: url }}
         style={[styles.webview, error ? styles.webviewHidden : null]}
         onLoadStart={() => {
@@ -144,10 +175,15 @@ export function SitePageWebView({ url, title }: Props) {
             `The page did not load. Check your connection, or open ${hostLabel(url)} in your browser.`,
           );
         }}
+        onNavigationStateChange={(navigation) => {
+          canGoBack.current = navigation.canGoBack;
+        }}
         onShouldStartLoadWithRequest={onShouldStartLoadWithRequest}
         startInLoadingState
         allowsBackForwardNavigationGestures
         setSupportMultipleWindows={false}
+        sharedCookiesEnabled={isChurchCenter}
+        thirdPartyCookiesEnabled={isChurchCenter}
       />
     </View>
   );

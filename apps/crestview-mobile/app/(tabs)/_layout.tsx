@@ -6,10 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TabHeader } from '@/components/TabHeader';
 import { colors, fonts } from '@/constants/theme';
 
-// The tab bar has a fixed content height, so Android's font scaling (users can push
-// it to 2x) would grow this 10pt label past its 14pt line box and out of the bar.
-// Capping it at 1.2x keeps the icon + label block at ~47pt inside the 50pt content
-// area while still honouring a modest accessibility increase.
+// Let tab labels grow with system text size within the fixed-height bar.
 const TAB_LABEL_MAX_SCALE = 1.2;
 
 function TabLabel({ label, color }: { label: string; color: ColorValue }) {
@@ -37,9 +34,8 @@ export default function TabLayout() {
           backgroundColor: colors.white,
           borderTopColor: colors.hairline,
           borderTopWidth: StyleSheet.hairlineWidth * 2,
+          // The navigator already pads each tab button and applies the safe area.
           height: 66 + insets.bottom,
-          paddingTop: 8,
-          paddingBottom: insets.bottom + 8,
         },
         tabBarIconStyle: {
           marginBottom: 3,

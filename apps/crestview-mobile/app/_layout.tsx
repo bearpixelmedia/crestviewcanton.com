@@ -98,6 +98,7 @@ export default function RootLayout() {
             contentStyle: { backgroundColor: colors.paper },
           }}
         />
+        <Stack.Screen name="church-center-home" options={{ title: 'Church Center' }} />
       </Stack>
     </ThemeProvider>
   );

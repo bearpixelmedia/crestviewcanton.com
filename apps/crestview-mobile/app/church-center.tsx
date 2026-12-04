@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import {
   Linking,
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -124,7 +125,13 @@ export default function ChurchCenterScreen() {
           <View style={styles.buttonRow}>
             <CtaButton
               label="Open Church Center"
-              onPress={() => open(config.churchCenterUrl)}
+              onPress={() => {
+                if (Platform.OS === 'web') {
+                  open(config.churchCenterUrl);
+                } else {
+                  router.push('/church-center-home');
+                }
+              }}
             />
             <CtaButton
               label={`Call ${config.phone}`}
@@ -132,10 +139,6 @@ export default function ChurchCenterScreen() {
               onPress={() => open(`tel:${config.phoneTel}`)}
             />
           </View>
-          <Text style={styles.fineprint}>
-            Church Center opens in your browser so sign-in and your groups stay
-            signed in.
-          </Text>
         </View>
       </Screen>
     </View>

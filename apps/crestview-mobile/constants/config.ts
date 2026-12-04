@@ -26,6 +26,7 @@ export const config = {
   shortName: 'Crestview',
   tagline: 'A welcoming, Christ-centered community in Canton, NC',
   websiteUrl: siteUrl,
+  privacyUrl: `${siteUrl}/privacy`,
   /**
    * The church's Church Center org, where staff publish the calendar, groups,
    * and registrations the app tabs open.

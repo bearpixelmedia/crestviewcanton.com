@@ -43,7 +43,7 @@ Copy `.env.example` to `.env` for local work. Restart Expo after changing env va
 | Groups | `https://crestviewbaptistchurch.churchcenter.com/groups` |
 | Classes | `https://crestviewbaptistchurch.churchcenter.com/registrations` |
 
-The church office maintains these pages in Church Center. Links that leave `crestviewbaptistchurch.churchcenter.com` (or `crestviewcanton.com`) open in the phone’s browser instead of the WebView.
+The church office maintains these pages in Church Center. The app keeps the configured Church Center organization and its Planning Center sign-in pages in the WebView. Other external links open in the phone’s browser.
 
 ## App tabs
 
@@ -55,16 +55,30 @@ The church office maintains these pages in Church Center. Links that leave `cres
 | Classes | WebView → Church Center `/registrations` (class and event signups) |
 | More | Contact, website links, About (Bear Pixel Media credit) |
 
+## Verify Church Center on a device
+
+The Canton organization is already claimed at [Crestview Baptist Church](https://crestviewbaptistchurch.churchcenter.com). Confirm that the church office has published its Calendar, Groups, and Signups pages in Planning Center. For directory testing, ask the administrator for the direct published Directory URL and use an invited member test profile.
+
+1. In an internal iOS or Android build, open **What is Church Center?** and choose **Open Church Center**.
+2. Sign in with the approved test profile. Open Calendar, Groups, and Classes and confirm the expected member session on each tab.
+3. Open the published directory while signed in. Check whether the directory loads without exposing member details in evidence.
+4. Close and reopen the app and check the session. On Android, verify that the hardware Back action returns through Church Center history before leaving the screen.
+
+The web export tests navigation and browser fallback buttons. Installable builds are required to verify WebView sessions, platform Back behavior, and member access.
+
+## Checks
+
+Run `npm test`, `npx tsc --noEmit`, and `npx expo export --platform web` from this folder. The GitHub workflow also runs the website lint and build.
+
 ## TestFlight / Play Store notes
 
-1. Create an [Expo](https://expo.dev) account and run `npx eas-cli login` then `npx eas-cli init` in this folder (replace the placeholder `extra.eas.projectId` in `app.json`).
+1. Use the church’s approved [Expo](https://expo.dev) account and link the app to its EAS project with `npx eas-cli@latest init`. Confirm the linked owner and project ID before starting a build.
 2. Bundle IDs in `app.json`:
    - iOS: `com.crestviewcanton.mobile`
    - Android: `com.crestviewcanton.mobile`
 3. Apple: church or Bear Pixel Media Apple Developer account → App Store Connect app → EAS build (`eas build --platform ios`) → submit to TestFlight (`eas submit --platform ios`).
 4. Google: Play Console app (Internal testing track first) → EAS Android build → upload AAB.
-5. Privacy: the Calendar, Groups, and Classes tabs show public Church Center pages. The app stores no member data; forms and registrations are handled by Church Center.
-6. Icons / splash: replace `assets/images/*` with final Crestview artwork before store submission.
+5. Run internal checks with the profiles in `eas.json`. Review [store listing drafts](store-listing.md), test member access on devices, and confirm store privacy declarations against the final build before submission.
 
 ## Stack
 

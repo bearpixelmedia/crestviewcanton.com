@@ -90,6 +90,16 @@ export default function AboutScreen() {
             />
           </View>
 
+          <Text style={styles.section}>Privacy</Text>
+          <Pressable
+            accessibilityRole="link"
+            onPress={() => open(config.privacyUrl)}
+            style={({ pressed }) => [styles.linkRow, pressed ? styles.pressed : null]}
+          >
+            <Text style={styles.linkLabel}>Privacy Policy</Text>
+            <Text style={styles.chevron}>›</Text>
+          </Pressable>
+
           <Text style={styles.section}>Built by</Text>
           <Pressable
             accessibilityRole="link"
