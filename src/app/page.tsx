@@ -74,11 +74,14 @@ type HomeUpdate = {
   artwork?: { src: string; width: number; height: number };
 };
 
+const christmasWorshipExpiresAt = "2026-12-14T00:00:00-05:00";
+const christmasGraphic = "/events/christmas-at-crestview-2026.webp";
+
 const updates: readonly HomeUpdate[] = [
   {
     title: "In the Presence of the King",
     startsAt: "2026-12-13T19:00:00-05:00",
-    expiresAt: "2026-12-14T00:00:00-05:00",
+    expiresAt: christmasWorshipExpiresAt,
     when: "Sunday, December 13 at 7 p.m.",
     description: "Crestview Worship presents a Christmas program celebrating the greatest gift of all, Jesus Christ.",
     location: "Crestview Baptist Church, 3258 Pisgah Drive, Canton, NC 28716",
@@ -126,6 +129,22 @@ async function HomeUpdates() {
         <h2 id="home-updates-heading" className="font-display text-3xl text-pine">
           Updates
         </h2>
+        {now < Date.parse(christmasWorshipExpiresAt) && (
+          <a
+            href={christmasGraphic}
+            aria-label="View the full-size Christmas at Crestview graphic"
+            className="mt-4 block overflow-hidden rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canopy"
+          >
+            <Image
+              src={christmasGraphic}
+              alt=""
+              width={1672}
+              height={941}
+              sizes="(min-width: 1152px) 1088px, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
+              className="h-auto w-full"
+            />
+          </a>
+        )}
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))]">
           {current.map(({ title, startsAt, when, description, location, artwork }) => (
             <li key={startsAt} className="flex items-start gap-3 border-l-2 border-gold bg-paper px-4 py-3">
