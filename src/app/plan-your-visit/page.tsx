@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMeta({
 
 const campaignKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 
-async function VisitContact({ searchParams }: PageProps<"/plan-your-visit">) {
+async function VisitContact({ searchParams }: Pick<PageProps<"/plan-your-visit">, "searchParams">) {
   const params = await searchParams;
   const tags: string[] = [];
   for (const key of campaignKeys) {
