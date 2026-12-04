@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { ChurchCenterNote } from "@/components/ChurchCenterNote";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero } from "@/components/PageHero";
@@ -15,7 +16,7 @@ export const metadata: Metadata = pageMeta({
 
 const campaignKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 
-export default async function PlanYourVisitPage({ searchParams }: PageProps<"/plan-your-visit">) {
+async function VisitContact({ searchParams }: PageProps<"/plan-your-visit">) {
   const params = await searchParams;
   const tags: string[] = [];
   for (const key of campaignKeys) {
@@ -24,6 +25,17 @@ export default async function PlanYourVisitPage({ searchParams }: PageProps<"/pl
     if (value) tags.push(key + "=" + value.replace(/\s+/g, " ").slice(0, 256));
   }
 
+  return (
+    <ContactForm
+      intent="visit"
+      emailBody={tags.length ? "\r\n\r\nCampaign tags\r\n" + tags.join("\r\n") : undefined}
+      submitLabel="Send visit note"
+      className="mt-6"
+    />
+  );
+}
+
+export default function PlanYourVisitPage({ searchParams }: PageProps<"/plan-your-visit">) {
   return (
     <PageShell>
       <PageHero
@@ -138,12 +150,9 @@ export default async function PlanYourVisitPage({ searchParams }: PageProps<"/pl
                 Optional, drop a note so we can greet you and help with kids
                 check-in.
               </p>
-              <ContactForm
-                intent="visit"
-                emailBody={tags.length ? "\r\n\r\nCampaign tags\r\n" + tags.join("\r\n") : undefined}
-                submitLabel="Send visit note"
-                className="mt-6"
-              />
+              <Suspense fallback={null}>
+                <VisitContact searchParams={searchParams} />
+              </Suspense>
               <p className="mt-5 text-sm leading-relaxed text-ink/60">
                 This note goes to the church office. Classes and events you can
                 sign up for are listed in{" "}
