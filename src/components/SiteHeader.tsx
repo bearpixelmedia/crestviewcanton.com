@@ -12,9 +12,11 @@ type Props = {
 
 export function SiteHeader({ variant }: Props) {
   const pathname = usePathname();
-  const onHome = pathname === "/";
-  const tone = variant ?? (onHome ? "hero" : "solid");
-  const isHero = tone === "hero";
+  const tone = variant ?? (pathname === "/" ? "hero" : "solid");
+  return <HeaderContent key={pathname} isHero={tone === "hero"} />;
+}
+
+function HeaderContent({ isHero }: { isHero: boolean }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const megaPanelId = useId();
@@ -62,11 +64,6 @@ export function SiteHeader({ variant }: Props) {
       if (closeTimer.current) clearTimeout(closeTimer.current);
     };
   }, []);
-
-  useEffect(() => {
-    setMegaOpen(false);
-    setMobileOpen(false);
-  }, [pathname]);
 
   // Match mobile drawer (bg-pine); keep logo/Close readable on that fill
   const menuPainted = mobileOpen;

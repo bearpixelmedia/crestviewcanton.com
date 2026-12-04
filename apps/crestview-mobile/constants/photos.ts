@@ -1,3 +1,5 @@
+/* eslint @typescript-eslint/no-require-imports: ["error", { "allow": ["^\\.\\./assets/images/(?:[\\w-]+/)*[\\w-]+\\.(?:jpg|png)$"] }] -- Metro bundles these static image references. */
+
 /** Bundled Crestview photography (same campus + ministry photos as the website). */
 export const photos = {
   campus: require('../assets/images/hero-sanctuary.jpg'),
