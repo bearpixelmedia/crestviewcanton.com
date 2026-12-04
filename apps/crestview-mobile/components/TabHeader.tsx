@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BrandMark } from '@/components/BrandMark';
-import { colors, fonts, layout, tracking } from '@/constants/theme';
+import { colors, fonts, layout } from '@/constants/theme';
 
 type Props = {
   title: string;

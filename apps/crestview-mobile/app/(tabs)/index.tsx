@@ -184,7 +184,13 @@ export default function HomeScreen() {
             </Pressable>
 
             <View style={styles.missionPhotoWrap}>
-              <Image source={photos.mission} style={styles.missionPhoto} resizeMode="cover" />
+              <Image
+                alt=""
+                aria-hidden
+                source={photos.mission}
+                style={styles.missionPhoto}
+                resizeMode="cover"
+              />
               <LinearGradient
                 colors={['rgba(7,21,16,0.05)', 'rgba(7,21,16,0.82)']}
                 style={styles.missionScrim}

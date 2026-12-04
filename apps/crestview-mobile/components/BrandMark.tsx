@@ -29,7 +29,13 @@ export function BrandMark({ onDark = false, size = 'md', showName = true }: Prop
           },
         ]}
       >
-        <Image source={photos.mark} style={styles.badgeImage} resizeMode="cover" />
+        <Image
+          alt=""
+          aria-hidden
+          source={photos.mark}
+          style={styles.badgeImage}
+          resizeMode="cover"
+        />
       </View>
       {showName ? (
         <View style={styles.wordmark}>

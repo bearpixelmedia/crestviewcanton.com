@@ -19,7 +19,7 @@ export function PathwayCard({ title, body, cta, photo, onPress }: Props) {
       style={({ pressed }) => [styles.card, pressed ? styles.pressed : null]}
     >
       <View style={styles.photoWrap}>
-        <Image source={photo} style={styles.photo} resizeMode="cover" />
+        <Image alt="" aria-hidden source={photo} style={styles.photo} resizeMode="cover" />
         <View style={styles.photoScrim} />
       </View>
       <Text style={styles.title}>{title}</Text>
