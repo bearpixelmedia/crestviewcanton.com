@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ChurchCenterNote } from "@/components/ChurchCenterNote";
 import { ContactForm } from "@/components/ContactForm";
 import { GiveOnlineCta } from "@/components/GiveOnlineCta";
