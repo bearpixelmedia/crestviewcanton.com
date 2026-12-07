@@ -119,8 +119,6 @@ export default function ChildrensMinistryPage() {
               posted on{" "}
               <a
                 href={site.churchCenter.registrations}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="font-semibold text-canopy underline-offset-2 hover:underline"
               >
                 Church Center registrations
@@ -128,8 +126,6 @@ export default function ChildrensMinistryPage() {
               . Crestview Kids classes and serving teams are listed in{" "}
               <a
                 href={site.churchCenter.groups}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="font-semibold text-canopy underline-offset-2 hover:underline"
               >
                 Church Center groups

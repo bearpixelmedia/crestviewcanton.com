@@ -152,8 +152,6 @@ export default function AdultMinistryPage() {
           <div className="mt-6 flex flex-wrap gap-3">
             <a
               href={site.churchCenter.groups}
-              target="_blank"
-              rel="noopener noreferrer"
               className="rounded-sm bg-dawn px-5 py-3 text-sm font-semibold text-forest"
             >
               Find a group on Church Center

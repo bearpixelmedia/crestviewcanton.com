@@ -21,13 +21,13 @@ const places = [
   },
   {
     title: "Groups",
-    body: "Life Groups, kids and student ministry teams, worship and production, outreach, and serving teams, each with a way to ask about joining.",
+    body: "Browse the public directory for Life Groups, Spiritual Formation University, and adult ministries. Contact the church office for a team you don’t see listed.",
     href: site.churchCenter.groups,
     cta: "Browse groups",
   },
   {
     title: "Registrations",
-    body: "Anything you sign up for: the Exploratory New Members class, baptism dates, Vacation Bible School, camps, and seasonal studies.",
+    body: "See which events and classes are currently accepting sign-ups. Contact the church office if an event you’re looking for isn’t listed.",
     href: site.churchCenter.registrations,
     cta: "See registrations",
   },
@@ -90,8 +90,6 @@ export default function ChurchCenterPage() {
                 </p>
                 <a
                   href={place.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="mt-4 inline-flex text-sm font-semibold text-dawn-deep transition-colors hover:text-canopy"
                 >
                   {place.cta}
@@ -132,8 +130,6 @@ export default function ChurchCenterPage() {
           <div className="mt-10 flex flex-wrap gap-3">
             <a
               href={site.churchCenter.root}
-              target="_blank"
-              rel="noopener noreferrer"
               className="rounded-sm bg-pine px-5 py-3 text-sm font-semibold text-fog transition-colors hover:bg-canopy"
             >
               Open Church Center

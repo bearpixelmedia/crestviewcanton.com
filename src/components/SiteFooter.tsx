@@ -74,8 +74,6 @@ export function SiteFooter() {
           <p className="mt-5 text-sm text-mist/80">
             <a
               href={site.churchCenter.root}
-              target="_blank"
-              rel="noopener noreferrer"
               className="font-semibold text-fog underline-offset-2 hover:underline"
             >
               Church Center
@@ -121,7 +119,7 @@ export function SiteFooter() {
           <p>
             Built by{" "}
             <a
-              href="https://bearpixelmedia.com"
+              href="https://www.bearpixelmedia.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-mist/70 underline-offset-2 hover:text-fog hover:underline"

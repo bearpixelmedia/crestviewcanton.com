@@ -37,13 +37,13 @@ export const site = {
     calendar: "https://crestviewbaptistchurch.churchcenter.com/calendar",
     groups: "https://crestviewbaptistchurch.churchcenter.com/groups",
     registrations:
-      "https://crestviewbaptistchurch.churchcenter.com/registrations",
+      "https://crestviewbaptistchurch.churchcenter.com/registrations/events",
   },
   textToGive: "18285374412",
   textToGiveDisplay: "1 828 537 4412",
   bfmUrl: "https://bfm.sbc.net/",
   bfmPdf:
-    "https://bfm.sbc.net/wp-content/uploads/2024/08/BFM2000.pdf",
+    "https://bfm.sbc.net/wp-content/uploads/2026/10/BFM2000.pdf",
   schedule: {
     sunday: [
       { label: "Life Groups (Sunday School)", time: "9:30 AM" },

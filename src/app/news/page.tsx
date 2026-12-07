@@ -36,8 +36,6 @@ export default function NewsPage() {
               </p>
               <a
                 href={site.churchCenter.calendar}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="mt-4 inline-flex text-sm font-semibold text-dawn-deep hover:text-canopy"
               >
                 See upcoming events on Church Center
