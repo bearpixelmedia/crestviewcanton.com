@@ -106,8 +106,6 @@ export default function PlanYourVisitPage({ searchParams }: PageProps<"/plan-you
                 Special services and one-off gatherings are posted on the{" "}
                 <a
                   href={site.churchCenter.calendar}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="font-semibold text-canopy underline-offset-2 hover:underline"
                 >
                   Church Center calendar
@@ -158,8 +156,6 @@ export default function PlanYourVisitPage({ searchParams }: PageProps<"/plan-you
                 sign up for are listed in{" "}
                 <a
                   href={site.churchCenter.registrations}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="font-semibold text-canopy underline-offset-2 hover:underline"
                 >
                   Church Center

@@ -98,8 +98,6 @@ export default function EventsPage() {
           </p>
           <a
             href={site.churchCenter.calendar}
-            target="_blank"
-            rel="noopener noreferrer"
             className="mt-6 inline-flex rounded-sm bg-dawn px-5 py-3 text-sm font-semibold text-forest"
           >
             Church Center Calendar

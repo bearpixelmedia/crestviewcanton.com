@@ -48,8 +48,6 @@ export default function MissionsPage() {
             signups are listed in{" "}
             <a
               href={site.churchCenter.groups}
-              target="_blank"
-              rel="noopener noreferrer"
               className="font-semibold text-canopy underline-offset-2 hover:underline"
             >
               Church Center groups
@@ -81,8 +79,6 @@ export default function MissionsPage() {
             opportunities, or browse outreach groups on{" "}
             <a
               href={site.churchCenter.groups}
-              target="_blank"
-              rel="noopener noreferrer"
               className="font-semibold text-canopy underline-offset-2 hover:underline"
             >
               Church Center

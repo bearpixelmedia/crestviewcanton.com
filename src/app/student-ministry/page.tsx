@@ -61,8 +61,6 @@ export default function StudentMinistryPage() {
             Camp, retreat, and event dates are posted on the{" "}
             <a
               href={site.churchCenter.calendar}
-              target="_blank"
-              rel="noopener noreferrer"
               className="font-semibold text-canopy underline-offset-2 hover:underline"
             >
               Church Center calendar
@@ -70,8 +68,6 @@ export default function StudentMinistryPage() {
             ; when camp or retreat sign-ups open, they appear in{" "}
             <a
               href={site.churchCenter.registrations}
-              target="_blank"
-              rel="noopener noreferrer"
               className="font-semibold text-canopy underline-offset-2 hover:underline"
             >
               Church Center registrations
@@ -79,8 +75,6 @@ export default function StudentMinistryPage() {
             . The youth group and its serving teams are listed in{" "}
             <a
               href={site.churchCenter.groups}
-              target="_blank"
-              rel="noopener noreferrer"
               className="font-semibold text-canopy underline-offset-2 hover:underline"
             >
               Church Center groups

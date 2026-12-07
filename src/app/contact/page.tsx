@@ -76,8 +76,6 @@ export default function ContactPage() {
                 Looking for a group or an event? Explore{" "}
                 <a
                   href={site.churchCenter.groups}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="font-semibold text-canopy underline-offset-2 hover:underline"
                 >
                   Church Center groups
@@ -85,8 +83,6 @@ export default function ContactPage() {
                 and{" "}
                 <a
                   href={site.churchCenter.registrations}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="font-semibold text-canopy underline-offset-2 hover:underline"
                 >
                   Church Center registrations

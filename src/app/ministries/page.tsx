@@ -51,8 +51,6 @@ export default function MinistriesPage() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href={site.churchCenter.groups}
-              target="_blank"
-              rel="noopener noreferrer"
               className="rounded-sm bg-pine px-5 py-3 text-sm font-semibold text-fog transition-colors hover:bg-canopy"
             >
               Find a group on Church Center
@@ -131,8 +129,6 @@ export default function MinistriesPage() {
                 and look for auditions and serving roles in{" "}
                 <a
                   href={site.churchCenter.groups}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="font-semibold text-canopy underline-offset-2 hover:underline"
                 >
                   Church Center groups

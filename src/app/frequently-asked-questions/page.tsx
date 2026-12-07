@@ -59,8 +59,6 @@ export default function FaqPage() {
             . Current gathering times, groups, and event sign-ups live on{" "}
             <a
               href={site.churchCenter.calendar}
-              target="_blank"
-              rel="noopener noreferrer"
               className="font-semibold text-canopy"
             >
               Church Center

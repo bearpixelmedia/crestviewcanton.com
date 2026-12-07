@@ -69,16 +69,15 @@ export default function ServePage() {
 
           <div className="mt-8 border border-pine/15 bg-fog px-6 py-6 sm:px-8">
             <p className="text-sm leading-relaxed text-ink/80">
-              Ready to jump in? Every serving team is listed in{" "}
+              Ready to jump in? Contact the church office to find a serving team.
+              You can also browse public ministry groups on{" "}
               <a
                 href={site.churchCenter.groups}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="font-semibold text-canopy underline-offset-2 hover:underline"
               >
                 Church Center groups
               </a>
-              , where you can join a team and see what is coming up.
+              .
             </p>
             <p className="mt-3 text-sm leading-relaxed text-ink/70">
               Not sure where you fit, or would rather talk it through? Call the
@@ -110,16 +109,10 @@ export default function ServePage() {
                 Crestview Worship exists to lead worshippers into authentic
                 worship through music, prayer, and technology. We’re always
                 looking for people with a passion for serving through music and
-                media production. Rehearsals, auditions, and serving roles are
-                shared in{" "}
-                <a
-                  href={site.churchCenter.groups}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-canopy underline-offset-2 hover:underline"
-                >
-                  Church Center groups
-                </a>
+                media production.{" "}
+                <Link href="/worship-ministry" className="font-semibold text-canopy underline-offset-2 hover:underline">
+                  Learn how to join the worship team
+                </Link>
                 .
               </p>
               <h3 className="mt-8 font-display text-2xl text-pine">

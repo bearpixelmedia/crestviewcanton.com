@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChurchCenterNote } from "@/components/ChurchCenterNote";
 import { PageHero } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
 import { photos } from "@/lib/photos";
@@ -76,18 +75,15 @@ export default function WorshipMinistryPage() {
             </h2>
             <p className="mt-5 text-base leading-relaxed text-ink/75">
               Anita leads Crestview Worship and welcomes musicians and production
-              volunteers who want to serve. Rehearsals, auditions, and serving
-              roles are shared in Church Center groups.
+              volunteers who want to serve. Contact the church office to learn
+              about rehearsals, auditions, and serving roles.
             </p>
-            <ChurchCenterNote className="mt-4" />
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href={site.churchCenter.groups}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${site.email}?subject=Serving%20with%20Crestview%20Worship`}
                 className="rounded-sm bg-pine px-6 py-3.5 text-sm font-semibold text-fog transition-colors hover:bg-canopy"
               >
-                Join the team on Church Center
+                Email the office about serving
               </a>
               <Link
                 href="/our-staff"
