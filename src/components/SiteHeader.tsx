@@ -6,6 +6,12 @@ import { useEffect, useId, useRef, useState } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { navGroups, site } from "@/lib/site";
 
+// Keep the Church Center guide available in the footer and on its own page.
+const headerNavGroups = navGroups.map((group) => ({
+  ...group,
+  links: group.links.filter((item) => item.href !== "/church-center"),
+}));
+
 type Props = {
   variant?: "hero" | "solid";
 };
@@ -96,7 +102,7 @@ function HeaderContent({ isHero }: { isHero: boolean }) {
             className={`flex items-center gap-1 ${isHero ? "text-mist/90" : ""}`}
             aria-label="Primary"
           >
-            {navGroups.map((group) => (
+            {headerNavGroups.map((group) => (
               <button
                 key={group.id}
                 type="button"
@@ -110,14 +116,6 @@ function HeaderContent({ isHero }: { isHero: boolean }) {
               </button>
             ))}
           </nav>
-          <a
-            href={site.churchCenter.root}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${triggerClass} ml-2 hidden rounded-sm px-2.5 py-2 xl:inline-flex`}
-          >
-            Church Center
-          </a>
           <a
             href={site.giveUrl}
             target="_blank"
@@ -137,7 +135,7 @@ function HeaderContent({ isHero }: { isHero: boolean }) {
               onMouseLeave={scheduleCloseMega}
             >
               <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                {navGroups.map((group) => (
+                {headerNavGroups.map((group) => (
                   <div key={group.id}>
                     <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-dawn-deep">
                       {group.label}
@@ -217,16 +215,7 @@ function HeaderContent({ isHero }: { isHero: boolean }) {
             >
               Give Online
             </a>
-            <a
-              href={site.churchCenter.root}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileOpen(false)}
-              className="mb-5 inline-flex w-fit rounded-sm border border-mist/30 px-4 py-2.5 text-base font-semibold text-fog"
-            >
-              Church Center
-            </a>
-            {navGroups.map((group) => (
+            {headerNavGroups.map((group) => (
               <div key={group.id} className="mb-5 last:mb-0">
                 <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-gold-soft">
                   {group.label}
