@@ -6,6 +6,26 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/about-staff",
+        destination: "/our-staff",
+        permanent: true,
+      },
+      {
+        source: "/youth-ministry",
+        destination: "/student-ministry",
+        permanent: true,
+      },
+      {
+        source: "/our-history-1",
+        destination: "/about",
+        permanent: true,
+      },
+      {
+        source: "/mens-ministry",
+        destination: "/adult-ministry",
+        permanent: true,
+      },
+      {
         source: "/womens-ministry",
         destination: "/adult-ministry",
         permanent: true,
