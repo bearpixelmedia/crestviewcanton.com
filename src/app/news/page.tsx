@@ -34,12 +34,20 @@ export default function NewsPage() {
                 page for the weekly rhythm (Sunday, Wednesday, monthly groups,
                 and Teachlife Radio).
               </p>
-              <a
-                href={site.churchCenter.calendar}
-                className="mt-4 inline-flex text-sm font-semibold text-dawn-deep hover:text-canopy"
-              >
-                See upcoming events on Church Center
-              </a>
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                <a
+                  href={site.churchCenter.announcements}
+                  className="inline-flex text-sm font-semibold text-dawn-deep hover:text-canopy"
+                >
+                  See current announcements
+                </a>
+                <a
+                  href={site.churchCenter.calendar}
+                  className="inline-flex text-sm font-semibold text-dawn-deep hover:text-canopy"
+                >
+                  See the Church Center calendar
+                </a>
+              </div>
               <p className="mt-3 text-sm leading-relaxed text-ink/60">
                 Need help getting started?{" "}
                 <Link

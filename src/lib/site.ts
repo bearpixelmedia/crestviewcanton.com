@@ -34,6 +34,7 @@ export const site = {
   /** Church Center org the office keeps current for events, groups, and signups. */
   churchCenter: {
     root: "https://crestviewbaptistchurch.churchcenter.com",
+    announcements: "https://crestviewbaptistchurch.churchcenter.com/announcements",
     calendar: "https://crestviewbaptistchurch.churchcenter.com/calendar",
     groups: "https://crestviewbaptistchurch.churchcenter.com/groups",
     registrations:
