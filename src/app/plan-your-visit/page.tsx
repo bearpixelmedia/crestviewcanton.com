@@ -103,14 +103,21 @@ export default function PlanYourVisitPage({ searchParams }: PageProps<"/plan-you
                 ))}
               </ul>
               <p className="mt-6 text-sm leading-relaxed text-ink/70">
-                Special services and one-off gatherings are posted on the{" "}
+                Check{" "}
+                <a
+                  href={site.churchCenter.announcements}
+                  className="font-semibold text-canopy underline-offset-2 hover:underline"
+                >
+                  Church Center Announcements
+                </a>{" "}
+                for special service notices and the{" "}
                 <a
                   href={site.churchCenter.calendar}
                   className="font-semibold text-canopy underline-offset-2 hover:underline"
                 >
-                  Church Center calendar
-                </a>
-                . Check it before you come.
+                  calendar
+                </a>{" "}
+                for scheduled events.
               </p>
             </div>
           </div>
